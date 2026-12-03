@@ -11,7 +11,7 @@ Upstream: issue [spring-cloud/spring-cloud-config#3421](https://github.com/sprin
 | [`profiling/`](profiling) | Step 2 and step 3 | A/B profiling of 5.0.6 vs 5.0.7 on the preview pod of an Argo Rollouts blue/green deployment |
 | [`k6/`](k6) | Fix 1 | The service with its JSON response cache off and on, measured with k6 |
 | [`bench/`](bench) | Fix 2 | Plain Java test bench for `hasDottedKeys` and its variants, with an equivalence check |
-| [`upstream/`](upstream) | Fix 2, steps 8 to 10 | The patches sent upstream, the JMH results with and without the change, and the test suite results |
+| [`upstream/`](upstream) | Fix 2, steps 4 to 6 | The patches sent upstream, the JMH results with and without the change, and the test suite results |
 
 ### `profiling/`
 
