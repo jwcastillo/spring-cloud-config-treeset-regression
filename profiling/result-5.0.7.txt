@@ -1,0 +1,1 @@
+[5.0.7] RESULTADO req=70950 seg=301 rps=235.7 cpu_nucleos=1.841 cpu_ms_por_req=7.811 lat_media_aprox_ms=16.97

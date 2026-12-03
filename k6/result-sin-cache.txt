@@ -1,0 +1,1 @@
+[sin-cache] req=65003 rps=1083 cpu_s=173.9 cpu_ms_por_req=2.675 lat avg=3.65 p50=4.15 p95=6.50 p99=7.46 ms kb_por_resp=147 hits=0/65003 err=0

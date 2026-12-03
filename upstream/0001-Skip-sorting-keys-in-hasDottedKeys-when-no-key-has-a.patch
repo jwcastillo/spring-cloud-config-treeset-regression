@@ -1,0 +1,79 @@
+From bd2ad593da87d047d2c68c6fa408cbd8be9015aa Mon Sep 17 00:00:00 2001
+From: Wen Castillo <443948+jwcastillo@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 22:54:38 -0300
+Subject: [PATCH 1/2] Skip sorting keys in hasDottedKeys when no key has a
+ delimiter
+
+hasDottedKeys builds a TreeSet of every key on every JSON or YAML
+request. For property sources with many flat keys (no '.' or '['),
+the sort finds prefix matches that are not delimited, so dottedKey
+also runs for every key, only to find nothing to keep dotted.
+
+A key can only stay dotted if it contains '.' or '['. Check that
+first with a single scan and return false without sorting.
+
+Fixes gh-3421
+
+Signed-off-by: Wen Castillo <443948+jwcastillo@users.noreply.github.com>
+---
+ .../server/environment/EnvironmentController.java   | 13 +++++++++++++
+ .../environment/EnvironmentControllerTests.java     | 12 ++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/spring-cloud-config-server/src/main/java/org/springframework/cloud/config/server/environment/EnvironmentController.java b/spring-cloud-config-server/src/main/java/org/springframework/cloud/config/server/environment/EnvironmentController.java
+index 2b17072f..ce9541c7 100644
+--- a/spring-cloud-config-server/src/main/java/org/springframework/cloud/config/server/environment/EnvironmentController.java
++++ b/spring-cloud-config-server/src/main/java/org/springframework/cloud/config/server/environment/EnvironmentController.java
+@@ -296,6 +296,10 @@ public class EnvironmentController {
+ 	 * every key for its prefixes.
+ 	 */
+ 	private static boolean hasDottedKeys(Set<String> keys, Set<String> arrayContainers) {
++		if (!anyDelimiter(keys)) {
++			// No key can stay dotted without a dot or a bracket: skip the sort
++			return false;
++		}
+ 		TreeSet<String> sorted = new TreeSet<>(keys);
+ 		for (String key : sorted) {
+ 			String next = sorted.higher(key);
+@@ -312,6 +316,15 @@ public class EnvironmentController {
+ 		return false;
+ 	}
+ 
++	private static boolean anyDelimiter(Set<String> keys) {
++		for (String key : keys) {
++			if (key.indexOf('.') >= 0 || key.indexOf('[') >= 0) {
++				return true;
++			}
++		}
++		return false;
++	}
++
+ 	/**
+ 	 * Returns the part of {@code key} that is kept dotted rather than nested, because a
+ 	 * shorter key in {@code keys} is a dot or bracket delimited prefix of it and holds a
+diff --git a/spring-cloud-config-server/src/test/java/org/springframework/cloud/config/server/environment/EnvironmentControllerTests.java b/spring-cloud-config-server/src/test/java/org/springframework/cloud/config/server/environment/EnvironmentControllerTests.java
+index f29f28a4..0edcf75a 100644
+--- a/spring-cloud-config-server/src/test/java/org/springframework/cloud/config/server/environment/EnvironmentControllerTests.java
++++ b/spring-cloud-config-server/src/test/java/org/springframework/cloud/config/server/environment/EnvironmentControllerTests.java
+@@ -233,6 +233,18 @@ class EnvironmentControllerTests {
+ 			.isEqualTo("{\"hub\":{\"server\":\"my.favorite.server\",\"server.timeout.millis\":\"30000\"}}");
+ 	}
+ 
++	@Test
++	public void keysWithoutDotsOrBracketsThatShareAPrefixStayFlatInJson() throws Exception {
++		Map<String, Object> map = new LinkedHashMap<String, Object>();
++		map.put("item", "a");
++		map.put("item_extra", "b");
++		map.put("items", "c");
++		this.environment.add(new PropertySource("one", map));
++		when(this.repository.findOne("foo", "bar", null, false)).thenReturn(this.environment);
++		String json = this.controller.jsonProperties("foo", "bar", false).getBody();
++		assertThat(json).as("Wrong output: " + json).isEqualTo("{\"item\":\"a\",\"item_extra\":\"b\",\"items\":\"c\"}");
++	}
++
+ 	@Test // gh-2423
+ 	public void propertyThatIsAlsoAPrefixInYamlWhenTheLongerKeyComesFirst() throws Exception {
+ 		Map<String, Object> map = new LinkedHashMap<String, Object>();
+-- 
+2.56.1
+

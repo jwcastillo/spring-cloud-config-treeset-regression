@@ -1,0 +1,163 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:~/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.3, OpenJDK 64-Bit Server VM, 25.0.3+9-LTS
+# VM invoker: ~/.asdf/installs/java/temurin-25.0.3+9.0.LTS/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties
+# Parameters: (keys = 2000, shape = flat)
+
+# Run progress: 0.00% complete, ETA 00:01:04
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:~/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 280.741 us/op
+# Warmup Iteration   2: 251.749 us/op
+# Warmup Iteration   3: 247.858 us/op
+Iteration   1: 249.365 us/op
+Iteration   2: 250.352 us/op
+Iteration   3: 249.947 us/op
+Iteration   4: 249.659 us/op
+Iteration   5: 251.131 us/op
+
+
+Result "org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties":
+  250.091 ±(99.9%) 2.643 us/op [Average]
+  (min, avg, max) = (249.365, 250.091, 251.131), stdev = 0.686
+  CI (99.9%): [247.448, 252.734] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.3, OpenJDK 64-Bit Server VM, 25.0.3+9-LTS
+# VM invoker: ~/.asdf/installs/java/temurin-25.0.3+9.0.LTS/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties
+# Parameters: (keys = 2000, shape = dotted)
+
+# Run progress: 25.00% complete, ETA 00:00:49
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:~/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3923.977 us/op
+# Warmup Iteration   2: 3531.422 us/op
+# Warmup Iteration   3: 3463.969 us/op
+Iteration   1: 3482.388 us/op
+Iteration   2: 3428.417 us/op
+Iteration   3: 3408.704 us/op
+Iteration   4: 3587.959 us/op
+Iteration   5: 3410.107 us/op
+
+
+Result "org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties":
+  3463.515 ±(99.9%) 291.550 us/op [Average]
+  (min, avg, max) = (3408.704, 3463.515, 3587.959), stdev = 75.715
+  CI (99.9%): [3171.965, 3755.066] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.3, OpenJDK 64-Bit Server VM, 25.0.3+9-LTS
+# VM invoker: ~/.asdf/installs/java/temurin-25.0.3+9.0.LTS/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties
+# Parameters: (keys = 20000, shape = flat)
+
+# Run progress: 50.00% complete, ETA 00:00:33
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:~/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3333.104 us/op
+# Warmup Iteration   2: 3016.070 us/op
+# Warmup Iteration   3: 3022.923 us/op
+Iteration   1: 3014.959 us/op
+Iteration   2: 3021.283 us/op
+Iteration   3: 3022.680 us/op
+Iteration   4: 3012.668 us/op
+Iteration   5: 3026.894 us/op
+
+
+Result "org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties":
+  3019.697 ±(99.9%) 22.375 us/op [Average]
+  (min, avg, max) = (3012.668, 3019.697, 3026.894), stdev = 5.811
+  CI (99.9%): [2997.322, 3042.072] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.3, OpenJDK 64-Bit Server VM, 25.0.3+9-LTS
+# VM invoker: ~/.asdf/installs/java/temurin-25.0.3+9.0.LTS/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties
+# Parameters: (keys = 20000, shape = dotted)
+
+# Run progress: 75.00% complete, ETA 00:00:16
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:~/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 59792.729 us/op
+# Warmup Iteration   2: 41585.342 us/op
+# Warmup Iteration   3: 41001.710 us/op
+Iteration   1: 40657.048 us/op
+Iteration   2: 42111.855 us/op
+Iteration   3: 41671.537 us/op
+Iteration   4: 41191.061 us/op
+Iteration   5: 41487.599 us/op
+
+
+Result "org.springframework.cloud.config.server.environment.EnvironmentControllerBenchmarks.jsonProperties":
+  41423.820 ±(99.9%) 2092.268 us/op [Average]
+  (min, avg, max) = (40657.048, 41423.820, 42111.855), stdev = 543.355
+  CI (99.9%): [39331.552, 43516.089] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:01:07
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                       (keys)  (shape)  Mode  Cnt      Score      Error  Units
+EnvironmentControllerBenchmarks.jsonProperties    2000     flat  avgt    5    250.091 ±    2.643  us/op
+EnvironmentControllerBenchmarks.jsonProperties    2000   dotted  avgt    5   3463.515 ±  291.550  us/op
+EnvironmentControllerBenchmarks.jsonProperties   20000     flat  avgt    5   3019.697 ±   22.375  us/op
+EnvironmentControllerBenchmarks.jsonProperties   20000   dotted  avgt    5  41423.820 ± 2092.268  us/op

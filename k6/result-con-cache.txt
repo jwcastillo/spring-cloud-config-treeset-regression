@@ -1,0 +1,1 @@
+[con-cache] req=199749 rps=3329 cpu_s=88.4 cpu_ms_por_req=0.443 lat avg=1.17 p50=1.25 p95=1.73 p99=1.93 ms kb_por_resp=147 hits=199727/199749 err=0
